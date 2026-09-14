@@ -55,6 +55,14 @@ graph TB
         EventWorkers["Async Background Workers (Search Indexing, Email/SMS Dispatch)"]
     end
 
+    subgraph CICD_Deployment_Tier["CI/CD & Deployment Pipeline"]
+        GitRepo["Version Control (GitHub / GitLab)"]
+        CIPipeline["CI Automation (Lint, Typecheck, Unit & E2E Testing)"]
+        PreviewEnv["Ephemeral Preview Environments (PR Staging)"]
+        CanaryDeploy["Canary / Blue-Green Rollout (5% -> 25% -> 100%)"]
+        HealthMonitor["Telemetry & Automated Rollback Monitor (Datadog / Prometheus)"]
+    end
+
     %% Flow Connections
     DesktopWeb --> EdgeDNS
     MobileWeb --> EdgeDNS
@@ -79,6 +87,7 @@ graph TB
     
     SearchService --> SearchCache
     SearchService --> Elasticsearch
+    SearchService --> OpenSearch["OpenSearch Cluster"]
 
     BookingService --> BookingDB
     BookingService --> RedisCluster
@@ -90,6 +99,15 @@ graph TB
     Kafka --> EventWorkers
     EventWorkers --> Elasticsearch
     EventWorkers --> NotificationService
+
+    %% CI/CD Flows
+    GitRepo --> CIPipeline
+    CIPipeline --> PreviewEnv
+    CIPipeline --> CanaryDeploy
+    CanaryDeploy --> EdgeCDN_Layer
+    CanaryDeploy --> Microservices_Tier
+    CanaryDeploy --> HealthMonitor
+    HealthMonitor -.->|Trigger Instant Rollback on 5xx Spikes| CanaryDeploy
 ```
 
 ---
@@ -113,3 +131,15 @@ graph TB
 ### 3.4. High-Availability Data Storage & Caching
 - **PostgreSQL Read Replicas**: Master-writer instance for booking transactions with 5+ read replicas across multiple availability zones.
 - **Multi-Tier Caching**: Multi-level Redis caching (L1 in-memory LRU cache + L2 distributed Redis cluster) with write-through invalidation on listing edits.
+
+### 3.5. Deployment & CI/CD Scaling Strategy
+- **Automated Validation Pipeline**:
+  - Every commit and pull request triggers automated linting, strict TypeScript static checking (`tsc --noEmit`), component unit tests, and headless browser regression suites.
+  - Pull requests automatically spawn ephemeral preview deployments (via Vercel / AWS Amplify preview environments) for stakeholder and visual QA before merge.
+- **Zero-Downtime Blue-Green & Canary Rollouts**:
+  - Production deployments employ a Canary progressive traffic shift ($5\% \rightarrow 25\% \rightarrow 50\% \rightarrow 100\%$) using edge router traffic splitting.
+  - Real-time telemetry (APM, p99 latency, 5xx error rate) is continuously monitored.
+- **Instant Automated Rollback**:
+  - If error budgets or health check thresholds are violated during deployment, the traffic director automatically reverts traffic instantly to the previous immutable release artifact with zero downtime.
+- **Global Multi-Region Edge Distribution**:
+  - Static bundles, ISR pages, and media assets are deployed to 300+ Edge CDN Points of Presence (PoPs) globally with Anycast DNS routing to ensure resilient worldwide availability.

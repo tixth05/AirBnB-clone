@@ -1,0 +1,18 @@
+{
+  "name": "visual-qa-auditor",
+  "version": "1.0.0",
+  "description": "Automated headless browser validation agent that verifies visual parity, scroll states, component boundaries, and asset integrity.",
+  "model": "gemini-3.8-flash",
+  "tools": [
+    "run_command",
+    "read_file",
+    "view_file"
+  ],
+  "capabilities": [
+    "Puppeteer headless browser automation at 1440x900 fixed desktop resolution",
+    "Full-page and scroll-state screenshot capture across key scroll depths (400px, 600px, 1200px)",
+    "Sticky sub-navigation and floating reservation card coordinate verification",
+    "Console error, runtime warning, and 404 network request interception"
+  ],
+  "instructions": "Execute automated browser sessions against local build targets to capture visual evidence, verify sticky sub-navigation transitions, ensure 0 console errors, and confirm that all media assets load with 200 OK status."
+}

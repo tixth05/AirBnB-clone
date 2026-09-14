@@ -1,7 +1,7 @@
-﻿# AI Engineering Workflow & Tooling
+# AI Engineering Workflow & Tooling
 
 ## 1. Overview
-This project was engineered following modern AI-assisted software development practices. The workflow combined multi-modal reference visual analysis, systematic requirement specification, modular component architecture design, and iterative verification.
+This project was engineered following modern AI-assisted software development practices. The workflow combined multi-modal reference visual analysis, systematic requirement specification, modular component architecture design, sub-agent delegation, and iterative verification.
 
 ---
 
@@ -18,7 +18,7 @@ This project was engineered following modern AI-assisted software development pr
 ## 3. Workflow Phases
 
 ### Phase 1: Reference Reconnaissance & Evidence Gathering
-- Extracted and reviewed reference screen recordings (`Recording 2026-09-14 114521.mp4`) and visual frame captures.
+- Extracted and reviewed reference screen recordings and high-resolution visual frame captures.
 - Reconciled discrepancies against standard Airbnb templates to isolate verified reference data (e.g. "Anywhere | Anytime | Add guests", flat pricing `₹28,499 for 5 nights`, October 2026 deterministic date range, Mirashya Homes host details).
 
 ### Phase 2: Specification & Architecture Design
@@ -38,3 +38,18 @@ This project was engineered following modern AI-assisted software development pr
 - Full visual QA across desktop viewport sizes (1440x900).
 - Automated build validation (`npm run build`) ensuring zero type or compilation errors.
 - Comprehensive accessibility review (WCAG 2.1 AA compliance, ARIA attributes, keyboard navigation).
+
+---
+
+## 4. Sub-Agent Configurations & Skill Modules
+
+### Specialized Sub-Agents (`agents/`)
+1. **Reference Reconnaissance Agent** (`agents/reference-reconnaissance-agent.json`): Specialized in multi-modal video/screenshot frame extraction, viewport geometry measurement, and deterministic listing state isolation.
+2. **Visual QA Auditor** (`agents/visual-qa-auditor.json`): Automated headless browser validation (Puppeteer) monitoring scroll states, sticky coordinate synchronization, console errors, and network 404s.
+3. **Accessibility Auditor** (`agents/accessibility-auditor.json`): Focuses on WCAG 2.1 AA compliance, modal focus management (focus traps/restoration), keyboard event contracts, and ARIA semantics.
+4. **Production Hardening Agent** (`agents/production-hardening-agent.json`): Audits static typing via `tsc --noEmit`, Next.js static page generation, Linux case-sensitivity parity, and repository hygiene.
+
+### Reusable Skills (`skills/`)
+1. **Reference Reconnaissance** (`skills/reference-reconnaissance/SKILL.md`): Step-by-step procedures for forensic video and image analysis.
+2. **Pixel-Perfect Alignment** (`skills/pixel-perfect-alignment/SKILL.md`): Layout calibration, container width tuning (`max-w-[1280px]`), sticky subnav tracking, and photo tour indexing.
+3. **Accessibility Audit** (`skills/accessibility-audit/SKILL.md`): Standards for color contrast, keyboard navigation contracts, and accessible ARIA attributes.

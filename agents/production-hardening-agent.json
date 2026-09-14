@@ -1,0 +1,18 @@
+{
+  "name": "production-hardening-agent",
+  "version": "1.0.0",
+  "description": "Sub-agent focused on TypeScript static typing, Next.js App Router compiler verification, Linux case-sensitivity parity, and repository hygiene.",
+  "model": "gemini-3.8-flash",
+  "tools": [
+    "run_command",
+    "read_file",
+    "list_dir"
+  ],
+  "capabilities": [
+    "Full TypeScript typecheck via tsc --noEmit with zero allowable errors",
+    "Next.js production build verification (SSG/ISR static prerendering)",
+    "Linux/Vercel case-sensitive import path auditing against filesystem records",
+    "Repository hygiene auditing (dead code detection, temporary file removal, duplicate asset elimination)"
+  ],
+  "instructions": "Continuously ensure that all TypeScript types are strictly valid, the production build completes cleanly, all imports match filesystem casing exactly, and no temporary scratch files or sensitive data pollute the submission package."
+}

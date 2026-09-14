@@ -1,4 +1,4 @@
-﻿# Airbnb Desktop Listing Recreation
+# Airbnb Desktop Listing Recreation
 
 A pixel-perfect, clean-room desktop recreation of the Airbnb property listing page: **"Romantic Jacuzzi 1BHK Candolim | Mirashya UG10"**.
 
@@ -62,25 +62,29 @@ AirBNB/
 │   ├── components/
 │   │   ├── booking/           # PromoBanner, StickyReservationCard
 │   │   ├── gallery/           # PropertyGallery (Hero 5-photo mosaic)
-│   │   ├── layout/            # Header, StickySubNav, Footer
+│   │   ├── layout/            # Header, StickySubNav
 │   │   ├── lightbox/          # Lightbox (single-photo viewer)
 │   │   ├── listing/           # PropertyHeader, Amenities, Calendar, Location, Host, etc.
-│   │   ├── reviews/           # ReviewsDetail, ReviewsSection
-│   │   └── tour/              # PhotoTour (categorized photo grid)
+│   │   ├── reviews/           # ReviewsDetail (3D laurel badges, topic chips, 2-col reviews)
+│   │   └── tour/              # PhotoTour (43-photo categorized room grid)
 │   ├── data/
 │   │   └── listingData.ts     # Verified mock listing dataset
 │   └── types/
 │       └── listing.ts         # Strict TypeScript definitions
 ├── public/
-│   └── images/                # Extracted and cropped high-fidelity assets
+│   └── images/                # Verified high-fidelity listing assets
+├── agents/                    # Sub-agent configuration definitions
+├── skills/                    # Specialized AI skill modules
+├── architecture-diagram.png   # High-resolution production architecture diagram
+├── architecture-diagram.pdf   # Vector/printable production architecture diagram
 ├── ARCHITECTURE.md            # Technical architecture specification
-├── ARCHITECTURE_DIAGRAM.md    # Architecture diagram in ASCII and Mermaid
+├── ARCHITECTURE_DIAGRAM.md    # System scaling strategy (Frontend, Backend, Storage, Search, Deployment)
 ├── REFERENCE_SPEC.md          # Visual and copy reference specification
 ├── PHOTO_TOUR_SPEC.md         # Photo tour modal specification
 ├── LIGHTBOX_SPEC.md           # Lightbox component specification
 ├── ACCESSIBILITY_QA.md        # Accessibility and QA audit report
 ├── AI_WORKFLOW.md             # AI engineering tooling and methodology
-├── PROMPT_LOG.md              # AI prompt log and execution trace
+├── PROMPT_LOG.md              # AI prompt log and execution trace (Iterations 1-11)
 └── SUBMISSION_CHECKLIST.md    # Requirements verification matrix
 ```
 
